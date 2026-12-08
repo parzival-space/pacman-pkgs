@@ -52,8 +52,8 @@ jobs:
       - find_packages
     runs-on: ubuntu-latest
     environment:
-      name: "Arch User Repository"
-      url: "https://aur.archlinux.org/packages?SeB=m&K=${{ vars.AUR_USERNAME }}"
+      name: "${{ matrix.package }}"
+      url: "https://aur.archlinux.org/packages/${{ matrix.package }}"
     strategy:
       matrix:
         package: ${{ fromJson(needs.find_packages.outputs.packages) }}
