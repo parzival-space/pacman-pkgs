@@ -53,7 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: "Arch User Repository"
-      url: "https://aur.archlinux.org/packages?SeB=m&K=${{ secrets.AUR_USERNAME }}"
+      url: "https://aur.archlinux.org/packages?SeB=m&K=${{ vars.AUR_USERNAME }}"
     strategy:
       matrix:
         package: ${{ fromJson(needs.find_packages.outputs.packages) }}
@@ -135,7 +135,7 @@ jobs:
           pkgbuild: "./${{ env.PKGBUILDS_DIR }}/${{ matrix.package }}/PKGBUILD"
           commit_message: ${{ steps.commit_message.outputs.commit_message }}
           commit_email: ${{ secrets.AUR_EMAIL }}
-          commit_username: ${{ secrets.AUR_USERNAME }}
+          commit_username: ${{ vars.AUR_USERNAME }}
           ssh_private_key: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
           test: false # already tested
           allow_empty_commits: false # prevent commits with no changes
