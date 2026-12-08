@@ -42,8 +42,8 @@
   "packageRules": [
     {
       // allow auto merges for GitHub Action patch updates
-      "matchDatasources": ["github-actions"],
-      "matchUpdateTypes": ["patch"],
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
     },
     {
